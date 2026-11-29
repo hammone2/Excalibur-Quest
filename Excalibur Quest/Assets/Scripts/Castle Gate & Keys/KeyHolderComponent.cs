@@ -9,6 +9,7 @@ public class KeyHolderComponent : MonoBehaviour
     {
         keyCount++;
         keysCollected++;
+        HUDManager.Instance.UpdateKeys();
         Debug.Log("Key added! Total keys: " + keyCount);
     }
 

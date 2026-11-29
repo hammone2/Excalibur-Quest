@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CastleGate : MonoBehaviour
 {
-    private const int slots = 3;
+    private const int slots = 7;
     private int keysInserted = 0;
     [SerializeField] private float openSpeed = 1f;
     [SerializeField] private float yTarget = 5f;

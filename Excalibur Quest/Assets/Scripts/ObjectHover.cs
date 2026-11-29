@@ -1,14 +1,15 @@
 using UnityEngine;
-// 1. You must include the EventSystems namespace
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
-// 2. Implement the Pointer Enter and Exit interfaces
 public class ObjectHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private Renderer objRenderer;
     private Color originalColor;
+    private Outline outline;
     public Scene scene;
+    public UnityEvent OnClick;
 
     void Start()
     {
@@ -17,9 +18,14 @@ public class ObjectHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerE
         {
             originalColor = objRenderer.material.color;
         }
+
+        outline = GetComponent<Outline>();
+        if (outline != null)
+        {
+            outline.enabled = false;
+        }
     }
 
-    // Triggered exactly when the mouse pointer enters the collider
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (objRenderer != null)
@@ -27,19 +33,28 @@ public class ObjectHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerE
             objRenderer.material.color = Color.gray5; // Highlight color
             Debug.Log("Entered");
         }
+
+        if (outline != null)
+        {
+            outline.enabled = true;
+        }
     }
 
-    // Triggered exactly when the mouse pointer leaves the collider
     public void OnPointerExit(PointerEventData eventData)
     {
         if (objRenderer != null)
         {
             objRenderer.material.color = originalColor; // Reset color
         }
+
+        if (outline != null)
+        {
+            outline.enabled = false;
+        }
     }
 
     void OnMouseDown()
     {
-        SceneManager.LoadScene("Demo");
+        OnClick?.Invoke();
     }
 }

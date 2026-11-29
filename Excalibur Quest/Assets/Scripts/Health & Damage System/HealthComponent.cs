@@ -13,7 +13,7 @@ public class HealthComponent : MonoBehaviour, IDamageable
     {
         if (healthPoints <= 0) return;
         
-        HitStop.Instance.Play(0.1f);
+        //HitStop.Instance.Play(0.1f); //disabling this temporarily until I find a way to have be for the player only
 
         healthPoints -= damage.amount;
 

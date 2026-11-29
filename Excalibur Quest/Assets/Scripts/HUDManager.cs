@@ -9,6 +9,8 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private GameObject deathScreen;
     [SerializeField] private Animator checkpointText;
     [SerializeField] private GameObject itemPickupTextPrefab;
+    [SerializeField] private TextMeshProUGUI ammoText;
+    [SerializeField] private TextMeshProUGUI keysText;
     [SerializeField] private Transform itemPickupTextLayout;
     [SerializeField] private GameObject locationEntered;
     public Healthbar healthBar;
@@ -85,5 +87,21 @@ public class HUDManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("StartScreen");
+    }
+
+    public void UpdateKeys()
+    {
+        int keys = PlayerController.Instance.GetComponent<KeyHolderComponent>().keysCollected;
+        keysText.SetText("Keys: " + keys + "/7");
+    }
+
+    public void UpdateAmmoText(int ammoCount)
+    {
+        ammoText.SetText("Ammo: " + ammoCount);
+    }
+
+    public void WipeAmmoText()
+    {
+        ammoText.SetText("");
     }
 }
