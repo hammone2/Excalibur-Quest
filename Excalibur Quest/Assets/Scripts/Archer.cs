@@ -23,6 +23,8 @@ public class Archer : MonoBehaviour
     [SerializeField] private float moveSpeed = 3.5f;
     [SerializeField] private float retreatRotateSpeed = 360f;
 
+    [SerializeField] private Animator animator;
+
     private NavMeshAgent agent;
     private Transform target;
     private float shootCooldownTimer;
@@ -58,7 +60,10 @@ public class Archer : MonoBehaviour
         switch (state)
         {
             case ArcherState.Idle:
-                
+                if (CheckDistanceToPlayer() <= attackRange)
+                {
+                    state = ArcherState.Shooting;
+                }
                 break;
 
             case ArcherState.Repositioning:
@@ -153,6 +158,15 @@ public class Archer : MonoBehaviour
         }
     }
 
+    private float CalculateAimPitch()
+    {
+        if (!CalculateArrowVelocity(out Vector3 launchVelocity))
+            return 0f;
+
+        // Calculate pitch in degrees: up is positive, down is negative
+        return Mathf.Atan2(launchVelocity.y, new Vector2(launchVelocity.x, launchVelocity.z).magnitude);
+    }
+
     private bool CalculateArrowVelocity(out Vector3 velocity)
     {
         velocity = Vector3.zero;
@@ -219,6 +233,9 @@ public class Archer : MonoBehaviour
 
         FacePlayer();
 
+        float aimPitch = CalculateAimPitch();
+        animator.SetFloat("AimPitch", aimPitch);
+
         shootCooldownTimer -= Time.deltaTime; //cooldown is temporary until we get the archer animations in
 
         float distanceToTarget = CheckDistanceToPlayer();
@@ -267,11 +284,18 @@ public class Archer : MonoBehaviour
         
         Vector3 directionToPlayer = (target.position - transform.position).normalized;
         Vector3 strafeDirection = Vector3.Cross(Vector3.up, directionToPlayer).normalized;
-        
+
         // Randomly choose left or right strafe
-        if (Random.value > 0.5f)
+        float strafeDirectionValue = Random.value;
+        if (strafeDirectionValue > 0.5f)
             strafeDirection = -strafeDirection;
-        
+
+        // choose strafe animation
+        if (strafeDirectionValue > 0)
+            animator.SetTrigger("StrafeRight");
+        else
+            animator.SetTrigger("StrafeLeft");
+
         Vector3 newPosition = transform.position + strafeDirection * strafeDistance;
         agent.SetDestination(newPosition);
         if (agent.remainingDistance > strafeDistance + strafeDistanceTolerance)
@@ -282,6 +306,8 @@ public class Archer : MonoBehaviour
     {
         if (target == null)
             return;
+
+        animator.SetTrigger("Run");
 
         agent.angularSpeed = retreatRotateSpeed;
 
@@ -297,13 +323,39 @@ public class Archer : MonoBehaviour
     {
         yield return new WaitForSeconds(retreatTimeout);
         agent.ResetPath();
-        state = ArcherState.Shooting;
+        if (state != ArcherState.Dead)
+            state = ArcherState.Shooting;
     }
     #endregion
 
+    public void OnHit()
+    {
+        state = ArcherState.Stagger;
+        agent.isStopped = true;
+        animator.SetTrigger("Hit");
+    }
+
+    public void OnHitEnd()
+    {
+        if (state == ArcherState.Dead)
+            return;
+
+        state = ArcherState.Idle;
+        agent.isStopped = false;
+    }
+
     public void OnDeath()
     {
-        Destroy(gameObject);
+        if (state == ArcherState.Dead)
+            return;
+
+        state = ArcherState.Dead;
+        agent.isStopped = true;
+
+        GetComponent<Collider>().enabled = false;
+
+        animator.StopPlayback();
+        animator.enabled = false;
     }
     
 

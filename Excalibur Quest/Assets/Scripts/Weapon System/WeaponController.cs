@@ -9,7 +9,8 @@ public class WeaponController : MonoBehaviour
 
     public void EquipWeapon(int index)
     {
-        slots[index].GetComponent<Weapon>().isEquipped = true;
+        Weapon weapon = slots[index].GetComponent<Weapon>();
+        weapon.isEquipped = true;
         SwitchWeapon(index);
     }
 
@@ -27,6 +28,12 @@ public class WeaponController : MonoBehaviour
 
                 weapon.gameObject.SetActive(true);
                 currentWeapon = weapon;
+
+                if (weapon.weaponType == Weapon.WeaponType.Ranged)
+                    HUDManager.Instance.UpdateAmmoText(weapon.GetAmmoCount());
+                else
+                    HUDManager.Instance.WipeAmmoText();
+
                 continue;
             }
 

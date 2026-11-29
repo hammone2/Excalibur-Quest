@@ -276,7 +276,6 @@ public class AIBrain : MonoBehaviour
     {
         if (currentState != EnemyState.Dead) //doing this so the enemy wont become a zombie after dying
         {
-            //animator.SetTrigger("Attack");
             weapon.PlayAttackAnimation();
             agent.isStopped = true;
             agent.ResetPath();

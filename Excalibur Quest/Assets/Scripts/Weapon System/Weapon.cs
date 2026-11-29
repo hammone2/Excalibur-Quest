@@ -77,10 +77,22 @@ public class Weapon : MonoBehaviour
             Destroy(projectile, projectileLifetime);
 
             ammoCount--;
+            HUDManager.Instance.UpdateAmmoText(ammoCount);
 
             if (shootSounds.Length > 0)
                 SoundFXManager.Instance.PlayRandomSoundFXClip(shootSounds, muzzle, 1f);
         }
+    }
+
+    public int GetAmmoCount()
+    {
+        return ammoCount;
+    }
+
+    public void AddAmmo(int amount)
+    {
+        ammoCount += amount;
+        HUDManager.Instance.UpdateAmmoText(ammoCount);
     }
 
     //use these methods for the animation events to enable and disable the hitbox during the attack animation
