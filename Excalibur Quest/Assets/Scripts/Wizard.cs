@@ -39,6 +39,11 @@ public class Wizard : MonoBehaviour
     [Header("References")]
     [SerializeField] private Animator animator;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioArrayObject teleportSounds;
+    [SerializeField] private AudioArrayObject summonCastingSounds;
+    [SerializeField] private AudioArrayObject fireballCastingSounds;
+
     private NavMeshAgent agent;
     private Transform target;
     private NavMeshHit currentHit;
@@ -182,6 +187,7 @@ public class Wizard : MonoBehaviour
     {
         if (agent != null && agent.isOnNavMesh)
         {
+            teleportSounds?.PlayRandomAudioClip(transform, 100f);
             agent.Warp(currentHit.position);
         }
         else
@@ -196,6 +202,8 @@ public class Wizard : MonoBehaviour
     {
         isTeleporting = false;
         isCastingSpell = true;
+
+        teleportSounds?.PlayRandomAudioClip(transform, 100f);
 
         if (facePlayerAfterTeleport)
         {
@@ -283,6 +291,8 @@ public class Wizard : MonoBehaviour
 
                 currentActiveSummons++;
                 enemy.AddComponent<SummonedEntity>().Initialize(this);
+
+                summonCastingSounds?.PlayRandomAudioClip(transform, 100f);
             }
             else
             {
@@ -314,6 +324,8 @@ public class Wizard : MonoBehaviour
                 0f
             );
         }
+
+        fireballCastingSounds?.PlayRandomAudioClip(transform, 100f);
     }
 
     private void FacePlayer()

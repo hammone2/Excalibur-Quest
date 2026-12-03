@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf5941cf0185b8439e1041725f926af, type: 3}
+  m_Name: PlayerJumpSounds
+  m_EditorClassIdentifier: Assembly-CSharp::AudioArrayObject
+  audioClips:
+  - {fileID: 8300000, guid: ed8b6a2c4f8c2bd4b86c93181b08e4e0, type: 3}
+  - {fileID: 8300000, guid: d61988998f73a8c4e84d2bd2b9b5cfa6, type: 3}
