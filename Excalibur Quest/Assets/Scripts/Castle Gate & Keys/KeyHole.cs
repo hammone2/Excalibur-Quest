@@ -3,6 +3,7 @@ using UnityEngine.Events;
 
 public class KeyHole : MonoBehaviour
 {
+    [SerializeField] private AudioArrayObject keyInsertAudio;
     [SerializeField] private GameObject[] keyModels;
     [HideInInspector] public UnityEvent OnKeyInserted;
     private bool keyInserted = false;
@@ -20,6 +21,8 @@ public class KeyHole : MonoBehaviour
                 keyModels[keyIndex].SetActive(true);
                 OnKeyInserted?.Invoke();
                 keyInserted = true;
+
+                keyInsertAudio.PlayRandomAudioClip(transform);
 
                 Debug.Log("Keys remaining: " + other.GetComponent<KeyHolderComponent>().keyCount.ToString());
             }

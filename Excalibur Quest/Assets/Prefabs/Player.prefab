@@ -785,6 +785,7 @@ MonoBehaviour:
   animator: {fileID: 7723397287872058309}
   healthComponent: {fileID: 8908429560392057914}
   armorComponent: {fileID: 7077518566335100340}
+  jumpAudioClips: {fileID: 11400000, guid: 539149134d4a5a547add961cd5a6c7ce, type: 2}
 --- !u!114 &8908429560392057914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -829,6 +830,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  bloodSplatterPrefab: {fileID: 2723823027041673040, guid: 7dce6cd4c8c989c4aa09a3a2a970c3cd, type: 3}
+  hitAudioClips: {fileID: 11400000, guid: 85523cc1c919a1640af996d6def2f56b, type: 2}
+  deathAudioClips: {fileID: 11400000, guid: fd10a5ad203dc8648b158e95429d4de1, type: 2}
 --- !u!114 &7077518566335100340
 MonoBehaviour:
   m_ObjectHideFlags: 0

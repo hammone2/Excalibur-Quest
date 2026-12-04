@@ -6,6 +6,7 @@ public class CastleGate : MonoBehaviour
     private int keysInserted = 0;
     [SerializeField] private float openSpeed = 1f;
     [SerializeField] private float yTarget = 5f;
+    [SerializeField] private AudioClip gateOpenAudioClip;
 
 
     private void Awake()
@@ -34,6 +35,9 @@ public class CastleGate : MonoBehaviour
         Vector3 startPosition = transform.position;
         Vector3 targetPosition = new Vector3(startPosition.x, startPosition.y - yTarget, startPosition.z);
         float elapsedTime = 0f;
+
+        SoundFXManager.Instance.PlaySoundFXClip(gateOpenAudioClip, transform, 7f);
+
         while (elapsedTime < openSpeed)
         {
             transform.position = Vector3.Lerp(startPosition, targetPosition, elapsedTime / openSpeed);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
 
@@ -20,11 +21,20 @@ public class HorseController : MonoBehaviour
     [SerializeField] private string speedParameter = "Speed";
     [SerializeField] private string turnParameter = "Turn";
 
+    [Header("Audio")]
+    [SerializeField] private AudioArrayObject movementAudioClips;
+    [SerializeField] private float movementAudioInterval = 0.5f;
+    [SerializeField] private AudioArrayObject neighsAndSnorts;
+    [SerializeField] private float neighInterval = 10f;
+    [SerializeField] private float neighVolume = 1f;
+
     private CharacterController controller;
     private InputSystem_Actions inputActions;
     private PlayerController rider;
+    private Coroutine neighRoutine;
 
     private float verticalVelocity;
+    private float movementAudioTimer;
 
     private void Awake()
     {
@@ -35,11 +45,17 @@ public class HorseController : MonoBehaviour
     private void OnEnable()
     {
         inputActions.Player.Enable();
+        neighRoutine = StartCoroutine(PlayNeighsAndSnortsRoutine());
     }
 
     private void OnDisable()
     {
         inputActions.Player.Disable();
+        if (neighRoutine != null)
+        {
+            StopCoroutine(neighRoutine);
+            neighRoutine = null;
+        }
     }
 
     private void Update()
@@ -66,6 +82,8 @@ public class HorseController : MonoBehaviour
         movement.y = verticalVelocity;
 
         controller.Move(movement * Time.deltaTime);
+
+        PlayMovementAudio(input.y);
 
         animator.SetFloat(
             speedParameter,
@@ -108,6 +126,35 @@ public class HorseController : MonoBehaviour
 
         animator.SetFloat(speedParameter, 0f);
         animator.SetFloat(turnParameter, 0f);
+    }
+
+    private void PlayMovementAudio(float movementInput)
+    {
+        movementAudioTimer -= Time.deltaTime;
+
+        if (Mathf.Abs(movementInput) > 0.01f)
+        {
+            if (movementAudioTimer <= 0f && movementAudioClips != null)
+            {
+                movementAudioClips.PlayRandomAudioClip(transform);
+                movementAudioTimer = movementAudioInterval;
+            }
+        }
+        else
+        {
+            movementAudioTimer = 0f;
+        }
+    }
+
+    private IEnumerator PlayNeighsAndSnortsRoutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(neighInterval);
+
+            if (neighsAndSnorts != null)
+                neighsAndSnorts.PlayRandomAudioClip(transform, neighVolume);
+        }
     }
 }
 

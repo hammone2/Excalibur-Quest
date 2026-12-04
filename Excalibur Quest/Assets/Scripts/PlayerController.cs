@@ -76,6 +76,9 @@ public class PlayerController : MonoBehaviour
     public ArmorComponent armorComponent;
     private bool isDead = false;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioArrayObject jumpAudioClips;
+
     private CharacterController controller;
     private InputSystem_Actions inputActions;
     private Transform cameraTransform;
@@ -476,6 +479,7 @@ public class PlayerController : MonoBehaviour
     {
         animator.Play("Jump", 0, 0f);
         velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        jumpAudioClips?.PlayRandomAudioClip(transform, 10f);
     }
 
 

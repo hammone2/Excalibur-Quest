@@ -4355,6 +4355,9 @@ MonoBehaviour:
     hitStopDuration: 0.2
   fireballTimeAlive: 7
   animator: {fileID: 7223909101186840369}
+  teleportSounds: {fileID: 11400000, guid: e6570e7d43214374285bd906a6d64a58, type: 2}
+  summonCastingSounds: {fileID: 11400000, guid: 31d9ac5876bff0e4eb7ecb047ce35302, type: 2}
+  fireballCastingSounds: {fileID: 11400000, guid: 9fb5be031c5373d4f9d9bf5d77219796, type: 2}
 --- !u!114 &5959172089988713260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4411,6 +4414,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  bloodSplatterPrefab: {fileID: 2723823027041673040, guid: 7dce6cd4c8c989c4aa09a3a2a970c3cd, type: 3}
+  hitAudioClips: {fileID: 11400000, guid: 85523cc1c919a1640af996d6def2f56b, type: 2}
+  deathAudioClips: {fileID: 11400000, guid: 122ab65dfca5cd14ca5bde17a56484d6, type: 2}
 --- !u!195 &6625426671700161844
 NavMeshAgent:
   m_ObjectHideFlags: 0

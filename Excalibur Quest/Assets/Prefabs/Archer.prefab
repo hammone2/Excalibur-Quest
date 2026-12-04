@@ -2085,6 +2085,7 @@ MonoBehaviour:
   moveSpeed: 20
   retreatRotateSpeed: 360
   animator: {fileID: 9166572463682259305}
+  shootAudioClips: {fileID: 11400000, guid: 1cad70f0fb5f44d44b29aca156ed4b7a, type: 2}
   arcHeight: 3
 --- !u!114 &3089181429305268689
 MonoBehaviour:
@@ -2142,6 +2143,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  bloodSplatterPrefab: {fileID: 2723823027041673040, guid: 7dce6cd4c8c989c4aa09a3a2a970c3cd, type: 3}
+  hitAudioClips: {fileID: 11400000, guid: 85523cc1c919a1640af996d6def2f56b, type: 2}
+  deathAudioClips: {fileID: 11400000, guid: 122ab65dfca5cd14ca5bde17a56484d6, type: 2}
 --- !u!136 &171461210601706004
 CapsuleCollider:
   m_ObjectHideFlags: 0

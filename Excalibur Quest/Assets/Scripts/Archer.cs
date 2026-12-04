@@ -25,6 +25,8 @@ public class Archer : MonoBehaviour
 
     [SerializeField] private Animator animator;
 
+    [SerializeField] private AudioArrayObject shootAudioClips;
+
     private NavMeshAgent agent;
     private Transform target;
     private float shootCooldownTimer;
@@ -155,6 +157,8 @@ public class Archer : MonoBehaviour
                 projectile.Initialize(damageData, gameObject, 1f);
 
             Destroy(arrow, 5f);
+
+            shootAudioClips.PlayRandomAudioClip(transform, 2f);
         }
     }
 

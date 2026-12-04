@@ -925,6 +925,38 @@ PrefabInstance:
       value: Arrows
       objectReference: {fileID: 0}
     - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: pickupSounds.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 0be92603277780e4e98ebcbbe5dec159, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 84511861b54e9bf418554b2f9c753a0d, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 43f3e30ad69431844a8b65295d52cf70, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: df061b1315c49334194969993b7528c5, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 540386f1c5911ba409fcc6baa5395793, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[5]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d37096adeb25612429a9be48a7de6672, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
+      propertyPath: 'pickupSounds.Array.data[6]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d8c61364ad016334c8479d1111bfa418, type: 3}
+    - target: {fileID: 1252936123469045100, guid: eab19b5b7b3a4284688b8ebd4225f34f, type: 3}
       propertyPath: OnPickedUp.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
